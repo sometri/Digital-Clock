@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock for Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        h1 {
+            margin-bottom: 10px;
+            font-size: 2.8rem;
+            background: linear-gradient(to right, #00b4db, #0083b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            color: #a0d2eb;
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+        
+        .clock-container {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+            transition: transform 0.3s;
+        }
+        
+        .clock-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .clock {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .time-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .time-value {
+            font-size: 5rem;
+            font-weight: 700;
+            background: linear-gradient(to bottom, #ffffff, #d4e6f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 131, 176, 0.5);
+            line-height: 1;
+            min-width: 120px;
+        }
+        
+        .time-label {
+            font-size: 1.2rem;
+            color: #a0d2eb;
+            margin-top: 10px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        
+        .separator {
+            font-size: 4rem;
+            color: #00b4db;
+            font-weight: 300;
+            margin: 0 5px;
+            line-height: 1;
+        }
+        
+        .date-display {
+            font-size: 1.5rem;
+            color: #d4e6f1;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .format-toggle {
+            background: rgba(0, 180, 219, 0.2);
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        .format-toggle:hover {
+            background: rgba(0, 180, 219, 0.4);
+            transform: scale(1.05);
+        }
+        
+        .code-container {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 40px;
+            text-align: left;
+            overflow-x: auto;
+            border-left: 4px solid #00b4db;
+        }
+        
+        .code-container h3 {
+            margin-bottom: 15px;
+            color: #00b4db;
+            font-size: 1.3rem;
+        }
+        
+        pre {
+            color: #d4e6f1;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            white-space: pre-wrap;
+        }
+        
+        .instructions {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            max-width: 600px;
+        }
+        
+        .instructions h3 {
+            color: #a0d2eb;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+            color: #d4e6f1;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .clock {
+                flex-wrap: wrap;
+            }
+            
+            .time-value {
+                font-size: 3.5rem;
+                min-width: 90px;
+            }
+            
+            .separator {
+                font-size: 3rem;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .time-value {
+                font-size: 2.5rem;
+                min-width: 70px;
+            }
+            
+            .separator {
+                font-size: 2rem;
+            }
+            
+            .time-label {
+                font-size: 1rem;
+            }
+            
+            .date-display {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Digital Clock</h1>
+        <p class="subtitle">A modern, responsive digital clock with 12/24 hour format toggle. Copy and integrate into your website.</p>
+        
+        <div class="clock-container">
+            <div class="clock">
+                <div class="time-section">
+                    <div class="time-value" id="hours">00</div>
+                    <div class="time-label">HOURS</div>
+                </div>
+                
+                <div class="separator">:</div>
+                
+                <div class="time-section">
+                    <div class="time-value" id="minutes">00</div>
+                    <div class="time-label">MINUTES</div>
+                </div>
+                
+                <div class="separator">:</div>
+                
+                <div class="time-section">
+                    <div class="time-value" id="seconds">00</div>
+                    <div class="time-label">SECONDS</div>
+                </div>
+                
+                <div class="time-section" id="ampm-section">
+                    <div class="time-value" id="ampm">AM</div>
+                    <div class="time-label">AM/PM</div>
+                </div>
+            </div>
+            
+            <div class="date-display" id="date">Monday, January 1, 2023</div>
+            
+            <button class="format-toggle" id="format-toggle">Switch to 24-Hour Format</button>
+        </div>
+        
+        <div class="instructions">
+            <h3>How to Use This Clock on Your Website</h3>
+            <ul>
+                <li>Copy the HTML, CSS, and JavaScript code below</li>
+                <li>Paste the CSS in your &lt;style&gt; tag or external CSS file</li>
+                <li>Paste the HTML in the location where you want the clock to appear</li>
+                <li>Paste the JavaScript just before the closing &lt;/body&gt; tag</li>
+                <li>Customize colors, fonts, and sizes to match your website design</li>
+            </ul>
+        </div>
+        
+        <div class="code-container">
+            <h3>Code for Digital Clock</h3>
+            <pre><code>&lt;!-- HTML Structure --&gt;
+&lt;div class="clock-container"&gt;
+    &lt;div class="clock"&gt;
+        &lt;div class="time-section"&gt;
+            &lt;div class="time-value" id="hours"&gt;00&lt;/div&gt;
+            &lt;div class="time-label"&gt;HOURS&lt;/div&gt;
+        &lt;/div&gt;
+        
+        &lt;div class="separator"&gt;:&lt;/div&gt;
+        
+        &lt;div class="time-section"&gt;
+            &lt;div class="time-value" id="minutes"&gt;00&lt;/div&gt;
+            &lt;div class="time-label"&gt;MINUTES&lt;/div&gt;
+        &lt;/div&gt;
+        
+        &lt;div class="separator"&gt;:&lt;/div&gt;
+        
+        &lt;div class="time-section"&gt;
+            &lt;div class="time-value" id="seconds"&gt;00&lt;/div&gt;
+            &lt;div class="time-label"&gt;SECONDS&lt;/div&gt;
+        &lt;/div&gt;
+        
+        &lt;div class="time-section" id="ampm-section"&gt;
+            &lt;div class="time-value" id="ampm"&gt;AM&lt;/div&gt;
+            &lt;div class="time-label"&gt;AM/PM&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="date-display" id="date"&gt;&lt;/div&gt;
+    
+    &lt;button class="format-toggle" id="format-toggle"&gt;Switch to 24-Hour Format&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- JavaScript --&gt;
+&lt;script&gt;
+    // Your JavaScript code here (see below)
+&lt;/script&gt;</code></pre>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const hoursElement = document.getElementById('hours');
+        const minutesElement = document.getElementById('minutes');
+        const secondsElement = document.getElementById('seconds');
+        const ampmElement = document.getElementById('ampm');
+        const dateElement = document.getElementById('date');
+        const formatToggle = document.getElementById('format-toggle');
+        const ampmSection = document.getElementById('ampm-section');
+        
+        // Time format: true for 12-hour, false for 24-hour
+        let is12HourFormat = true;
+        
+        // Days and months for date display
+        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        
+        // Update the clock
+        function updateClock() {
+            const now = new Date();
+            
+            // Get time components
+            let hours = now.getHours();
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+            
+            // Format for 12-hour display
+            let ampm = 'AM';
+            
+            if (is12HourFormat) {
+                if (hours >= 12) {
+                    ampm = 'PM';
+                }
+                
+                if (hours > 12) {
+                    hours = hours - 12;
+                }
+                
+                if (hours === 0) {
+                    hours = 12;
+                }
+                
+                // Show AM/PM section
+                ampmSection.style.display = 'flex';
+            } else {
+                // Hide AM/PM section for 24-hour format
+                ampmSection.style.display = 'none';
+            }
+            
+            // Format with leading zeros
+            const formattedHours = hours.toString().padStart(2, '0');
+            const formattedMinutes = minutes.toString().padStart(2, '0');
+            const formattedSeconds = seconds.toString().padStart(2, '0');
+            
+            // Update the display
+            hoursElement.textContent = formattedHours;
+            minutesElement.textContent = formattedMinutes;
+            secondsElement.textContent = formattedSeconds;
+            
+            if (is12HourFormat) {
+                ampmElement.textContent = ampm;
+            }
+            
+            // Update date
+            const day = days[now.getDay()];
+            const month = months[now.getMonth()];
+            const date = now.getDate();
+            const year = now.getFullYear();
+            
+            dateElement.textContent = `${day}, ${month} ${date}, ${year}`;
+        }
+        
+        // Toggle time format
+        formatToggle.addEventListener('click', function() {
+            is12HourFormat = !is12HourFormat;
+            
+            if (is12HourFormat) {
+                formatToggle.textContent = 'Switch to 24-Hour Format';
+            } else {
+                formatToggle.textContent = 'Switch to 12-Hour Format';
+            }
+            
+            // Update immediately after toggle
+            updateClock();
+        });
+        
+        // Update the clock immediately and then every second
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>
